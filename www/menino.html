@@ -1,0 +1,183 @@
+<div class="page" data-name="menino">
+    <!-- NAVBAR -->
+    <div class="navbar no-shadow no-border transparent">
+        <div class="navbar-inner">
+            <div class="left">
+                <a href="#" class="link back btn-back-custom">
+                    <i class="mdi mdi-arrow-left"></i>
+                </a>
+            </div>
+            <div class="title title-center">
+                Minhas de despesas.
+            </div>
+            <div class="right">
+                <a href="#" class="link">
+                    <div class="nav-logo-container">
+                        <img src="img/logo_financas_familia_1.png" class="nav-logo" alt="Logo">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- PROFILE SETUP SECTION -->
+        <div class="profiles-setup single-profile-view">
+            <div class="setup-avatar-wrapper">
+                <div class="setup-avatar-circle">
+                    <img src="img/avatar_menino.png" alt="Menino">
+                </div>
+                <span class="setup-name">Menino</span>
+            </div>
+
+            <!-- TOGGLE ATIVAÇÃO -->
+            <div class="activation-toggle-wrapper"
+                style="margin-top: 15px; display: flex; align-items: center; justify-content: center; background: #f0f9f0; padding: 10px 15px; border-radius: 20px; border: 1px solid #e0eee0;">
+                <span style="font-size: 13px; font-weight: 700; color: #666; margin-right: 15px;">Participar da
+                    Divisão</span>
+                <label class="toggle toggle-init color-green">
+                    <input type="checkbox" id="toggle-perfil-ativo">
+                    <span class="toggle-icon"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- EXPENSES SECTION -->
+        <div class="expenses-title-block">
+            <h3>Minhas Despesas</h3>
+
+            <div class="scrollable-expenses-area">
+                <div class="expenses-list">
+                    <!-- APTO / ALUGUEL -->
+                    <div class="expense-card">
+                        <div class="expense-icon">
+                            <i class="mdi mdi-home-city"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">APTO / ALUGUEL</span>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol">R$</span>
+                            <input type="text" class="expense-input" placeholder="0,00" value="0,00" readonly
+                                inputmode="numeric" pattern="[0-9]*">
+                        </div>
+                    </div>
+
+                    <!-- CONDOMÍNIO -->
+                    <div class="expense-card">
+                        <div class="expense-icon">
+                            <i class="mdi mdi-office-building"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">CONDOMÍNIO</span>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol">R$</span>
+                            <input type="text" class="expense-input" placeholder="0,00" value="0,00" readonly
+                                inputmode="numeric" pattern="[0-9]*">
+                        </div>
+                    </div>
+
+                    <!-- LUZ -->
+                    <div class="expense-card">
+                        <div class="expense-icon">
+                            <i class="mdi mdi-lightbulb-outline"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">LUZ</span>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol">R$</span>
+                            <input type="text" class="expense-input" placeholder="0,00" value="0,00" readonly
+                                inputmode="numeric" pattern="[0-9]*">
+                        </div>
+                    </div>
+
+                    <!-- INTERNET -->
+                    <div class="expense-card">
+                        <div class="expense-icon">
+                            <i class="mdi mdi-wifi"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">INTERNET</span>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol">R$</span>
+                            <input type="text" class="expense-input" placeholder="0,00" value="0,00" readonly
+                                inputmode="numeric" pattern="[0-9]*">
+                        </div>
+                    </div>
+
+                    <!-- NETFLIX -->
+                    <div class="expense-card">
+                        <div class="expense-icon">
+                            <i class="mdi mdi-netflix"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">NETFLIX</span>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol">R$</span>
+                            <input type="text" class="expense-input" placeholder="0,00" value="0,00" readonly
+                                inputmode="numeric" pattern="[0-9]*">
+                        </div>
+                    </div>
+
+                    <!-- COLABORADOR (PERMANENTE NO PERFIL) -->
+                    <div class="expense-card" id="card-colaborador-share"
+                        style="border-top: 1px dashed #4cd964; margin-top: 10px; padding-top: 10px;">
+                        <div class="expense-icon" style="background: #e3f2fd;">
+                            <i class="mdi mdi-account-group" style="color: #2196f3;"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label">COLABORADOR</span>
+                            <small style="display: block; font-size: 10px; color: #999;">(Valor Subtraído)</small>
+                        </div>
+                        <div class="expense-value-row" style="border:none; padding-right:0; margin-right:0;">
+                            <span class="currency-symbol" style="color: #e91e63;">- R$</span>
+                            <input type="text" class="expense-input colaborador-share-valor" placeholder="0,00"
+                                value="0,00" readonly style="color: #e91e63;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS SECTION -->
+            <div class="fixed-actions-area">
+                <!-- ADD ITEM SECTION -->
+                <div class="add-expense-dashed" id="add-item-box" style="margin-bottom: 8px;">
+                    <div class="btn-add-circle">
+                        <i class="mdi mdi-plus"></i>
+                    </div>
+                    <input type="text" class="add-expense-input" id="new-item-name" placeholder="ADICIONAR ITEM">
+
+                    <div class="action-buttons-group">
+                        <button class="button button-fill color-green" id="btn-confirmar-novo"
+                            style="height: 32px; border-radius: 6px; text-transform: none; font-weight: 700; font-size: 11px; padding: 0 8px;">
+                            ADICIONAR ITEM
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TOTAL SECTION -->
+                <div class="total-row-container" style="margin: 4px 0;">
+                    <span class="total-label">TOTAL DAS DESPESAS:</span>
+                    <span class="total-value" id="total-geral">R$ 0,00</span>
+                </div>
+
+                <!-- SALVAR BUTTON -->
+                <a href="#" class="btn-green btn-save-main">
+                    Salvar <i class="mdi mdi-content-save"></i>
+                </a>
+
+                <!-- FOOTER CREDITS -->
+                <div class="attribution-text footer-style"
+                    style="margin-top: 5px !important; margin-bottom: 10px !important;">
+                    App criado por Nei o Bom em 28/12/2025.
+                </div>
+            </div>
+
+        </div>
+    </div>

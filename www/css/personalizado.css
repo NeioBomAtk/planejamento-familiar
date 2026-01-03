@@ -1,0 +1,997 @@
+:root {
+    --brand-green: #10e36b;
+    --bg-light: #cee8ce; /* Nova cor de fundo solicitada */
+    --text-dark: #1a1a1a;
+    --card-bg: #ffffff;
+}
+
+body {
+    background-color: var(--bg-light) !important;
+    overscroll-behavior: none;
+}
+
+.page {
+    background: var(--bg-light) !important;
+    overscroll-behavior: none !important;
+    touch-action: pan-y pinch-zoom;
+}
+
+/* NAVBAR CUSTOMIZATION */
+.navbar {
+    background: transparent;
+}
+
+.navbar-bg {
+    background: transparent !important;
+}
+
+.title-center {
+    width: 100%;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.nav-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: normal;
+}
+
+.nav-logo {
+    width: 60px; /* Aumentado de 42px para padronizar */
+    height: auto;
+}
+
+.nav-attribution {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-top: -3px;
+}
+
+/* HERO IMAGE */
+.hero-container {
+    margin: 5px 15px 5px; /* Reduzido de 10px para 5px para economizar espaço vertical */ 
+    height: 335px; /* Altura para PC/Tablet */
+    border-radius: 25px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border: 2px solid #a8cba8; 
+    overflow: hidden;
+    background-color: #f7fcf7; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Preenche no PC/Tablet */
+    display: block;
+}
+
+/* LOGO AND TITLE */
+.home-header {
+    text-align: center;
+    margin: 5px 0; /* Reduzido de 10px para 5px */ 
+}
+
+.home-logo {
+    width: 80px; /* Aumentado de 60px para 80px conforme solicitado */
+    height: auto;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.attribution-text {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: -8px !important;
+    margin-bottom: 2px !important;
+    color: var(--text-dark);
+}
+
+.attribution-text.footer-style {
+    margin: 20px 0 10px !important; /* Aumentado margin-top para empurrar ao fundo */
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.home-title {
+    font-size: 20px; 
+    font-weight: 800;
+    margin: 0 !important;
+    color: var(--text-dark);
+}
+
+.home-subtitle {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 3px; /* Reduzido de 4px */
+}
+
+/* SECTION HEADERS */
+.section-title {
+    text-align: center;
+    font-size: 11px; 
+    font-weight: 700;
+    margin: 3px 0; /* Reduzido de 4px */
+}
+
+.section-title.create-account-title {
+    margin-top: 10px; /* Reduzido de 25px para evitar rolagem e subir o rodapé */
+}
+
+/* PROFILE CARDS GRID */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px; /* Reduzido de 8px */
+    padding: 0 15px;
+    justify-items: center; /* Ensures content is centered in their grid cells */
+}
+
+/* Positioning rules for all avatars to be in rows of 3 */
+.profile-grid .setup-avatar-wrapper {
+    grid-column: span 2;
+    width: 100%;
+}
+
+.img-graph {
+    object-fit: contain !important;
+    padding: 8px; /* Adds space so the image fits fully inside the circle */
+    box-sizing: border-box;
+    background-color: transparent;
+}
+
+.profile-card {
+    grid-column: span 2;
+    background: var(--card-bg);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    padding: 4px 4px;
+    text-decoration: none;
+    color: var(--text-dark);
+    height: 70px; /* Reduzido de 76px */
+    border: 1px solid #b5d4b5;
+}
+
+.profile-card.wide {
+    grid-column: span 3;
+    height: 60px; /* Reduzido de 66px */
+}
+
+.profile-card span {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.profile-icon-circle {
+    width: 32px; 
+    height: 32px;
+    background: #eaffee;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-icon-circle i {
+    font-size: 18px; 
+    color: var(--brand-green);
+}
+
+/* ACTION BUTTONS */
+.actions-container {
+    padding: 4px 15px; /* Reduzido de 8px */
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px; /* Reduzido de 15px */
+}
+
+.btn-green {
+    flex: 1;
+    background: var(--brand-green);
+    color: #fff !important; /* Branco para o botão salvar principal */
+    border-radius: 12px;
+    height: 48px; /* Reduzido de 52px */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px; 
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(16, 227, 107, 0.3);
+    border: 1px solid #cccccc;
+}
+
+.btn-green.btn-save-main {
+    margin: 5px 15px 10px !important;
+    width: calc(100% - 30px) !important;
+    height: 48px; 
+    font-size: 17px;
+    color: #ffffff !important;
+    background: #0d3b14 !important;
+    box-sizing: border-box;
+}
+
+/* FOOTER CREDITS */
+.footer-credits {
+    text-align: center;
+    font-size: 10px; 
+    color: #000000;
+    margin-top: auto; /* Push to bottom in flex container */
+    padding: 10px 0 10px; 
+    opacity: 0.8;
+}
+
+/* LAYOUT FIXO PARA CADASTRO E HOME */
+.page[data-name="cadastro"] .page-content,
+.page[data-name="index"] .page-content,
+.page[data-name="resumo"] .page-content {
+    overflow: auto !important;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overscroll-behavior-y: none;
+}
+
+.scrollable-expenses-area {
+    flex: 1; /* Ocupa todo o espaço disponível */
+    overflow-y: auto;
+    width: 100%;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fixed-actions-area {
+    flex-shrink: 0; /* Não encolhe */
+    background: var(--bg-light);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ensure total card matches button width */
+.fixed-actions-area .card.no-margin-horizontal {
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+    width: calc(100% - 30px) !important;
+}
+
+.btn-save-main {
+    margin: 5px 15px 10px !important;
+}
+.btn-green i {
+    margin-left: 10px;
+}
+
+/* TOOLBAR CUSTOMIZATION */
+.toolbar {
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.tab-link {
+    display: flex;
+    justify-content: center;
+    flex-flow: column nowrap;
+    align-items: center;
+}
+
+.toolbar-inner .link {
+    flex: 1;
+    height: 70px;
+    line-height: normal;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+}
+
+.toolbar-inner .link.active {
+    color: var(--brand-green);
+}
+
+.toolbar-inner > .link i {
+    font-size: 24px;
+}
+
+.toolbar-inner > .link span {
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .hero-container {
+        height: 330px; /* Aumentado para preencher a tela e empurrar o rodapé para o final */
+    }
+    
+    .hero-image {
+        object-fit: fill; /* Força a imagem a preencher a largura do box sem cortar as laterais */
+    }
+
+    .footer-credits {
+        margin-top: 10px; /* Reduz o espaço entre os botões e os créditos no mobile */
+    }
+
+    .toolbar {
+        height: 60px;
+    }
+
+    .toolbar-inner .link {
+        height: 60px;
+    }
+
+    .profile-card span {
+        font-size: 12px;
+    }
+
+    .home-title {
+        font-size: 24px;
+    }
+
+    .btn-green {
+        font-size: 16px;
+        height: 50px;
+    }
+}
+
+/* LOGIN PERFIL & NUMPAD */
+.profile-icon-circle.large {
+    width: 100px;
+    height: 100px;
+}
+
+.profile-icon-circle.large i {
+    font-size: 48px;
+}
+
+.pin-display {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.pin-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.pin-dot.filled {
+    background: var(--brand-green);
+    border-color: var(--brand-green);
+    box-shadow: 0 0 10px rgba(16, 227, 107, 0.5);
+}
+
+.numpad {
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.numpad-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.numpad-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.numpad-btn:active {
+    background: #f0f0f0;
+}
+
+.numpad-btn.empty {
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.numpad-btn.delete-btn {
+    box-shadow: none;
+    background: transparent;
+    color: #ff4d4d;
+}
+
+/* FORMULÁRIOS & CADASTRO */
+.custom-input {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.input-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* CADASTRO DO CASAL - COMPONENTES */
+
+.nav-subtitle {
+    font-size: 10px;
+    font-weight: 400;
+    color: #666;
+    display: block;
+    margin-top: -4px;
+}
+
+.save-link {
+    color: var(--brand-green) !important;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.profiles-setup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Reduzido de 25px */
+    padding: 5px 0; /* Reduzido de 10px */
+}
+
+.setup-avatar-wrapper {
+    position: relative;
+    text-align: center;
+}
+
+.setup-avatar-circle {
+    width: 60px; /* Reduzido de 70px para evitar scroll */
+    height: 60px; /* Reduzido de 70px para evitar scroll */
+    border-radius: 50%;
+    border: 3px solid var(--brand-green);
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto; /* Garante centralização do círculo na div pai */
+}
+
+.setup-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-badge {
+    position: absolute;
+    bottom: 22px; /* Ajustado para avatar menor */
+    right: 50%; /* Centralizado relativo ao pai */
+    margin-right: -32px; /* Deslocamento para ficar na borda do círculo (metade de 60px + ajuste) */
+    width: 20px;
+    height: 20px;
+    background: var(--brand-green);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 12px;
+    border: 2px solid #fff;
+    display: none; /* Ocultando badge de edição na home conforme print */
+}
+
+.setup-name {
+    display: block;
+    margin-top: 3px; /* Reduzido de 5px */
+    font-weight: 700;
+    font-size: 13px; /* Reduzido de 16px para harmonizar com ícone menor */
+    width: 100%; /* Garante que o span ocupe a largura para o text-align funcionar */
+}
+
+.setup-center-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.setup-center-icon i {
+    color: #99ffaa;
+    font-size: 32px;
+}
+
+.setup-center-icon span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #a8cba8;
+}
+
+.instruction-text {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 15px; /* Reduzido de 25px */
+}
+
+.expenses-title-block {
+    padding: 0 15px;
+    margin-bottom: 5px; /* Reduzido de 10px */
+}
+
+.expenses-title-block h3 {
+    margin: 0;
+    font-size: 18px; /* Reduzido de 20px */
+    font-weight: 800;
+}
+
+.expenses-title-block p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.expense-card {
+    background: #fff;
+    margin: 0 15px 4px; /* Reduzido de 6px para 4px */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 3px 15px; /* Reduzido de 6px para 3px para ficar "ultra fina" */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    min-height: 40px; /* Reduzido de 48px */
+}
+
+.expense-icon {
+    width: 28px; /* Reduzido de 32px */
+    height: 28px; /* Reduzido de 32px */
+    background: #eaffee;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.expense-icon i {
+    font-size: 18px; /* Reduzido de 20px */
+    color: var(--brand-green);
+}
+
+.expense-info {
+    /* flex: 1; Removido para permitir que o valor fique ao lado */
+    margin-right: 10px;
+}
+
+.expense-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    display: block;
+}
+
+.expense-value-row {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* Espaço entre R$ e valor */
+    margin-left: auto; /* Empurra o bloco de valor para a direita, perto da lixeira */
+    text-align: right;
+    min-width: unset; /* Remove largura mínima fixa para ajustar ao conteúdo */
+    justify-content: flex-end;
+    border-right: 1px solid #ddd; /* Linha vertical separadora */
+    padding-right: 10px; /* Espaço entre valor e linha */
+    margin-right: 10px; /* Espaço entre linha e lixeira */
+    height: 24px; /* Altura para a linha ficar centralizada e visível */
+}
+
+/* Nova regra para empurrar a lixeira para o final */
+.expense-card .btn-remove-square {
+    /* margin-left: auto; REMOVIDO pois o value-row já empurra tudo */
+    margin-left: 0;
+    width: 28px; 
+    height: 28px;
+    font-size: 16px;
+    flex-shrink: 0; /* Garante que o botão não encolha */
+}
+
+.currency-symbol {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000; /* Mudado para preto para melhor visibilidade */
+    opacity: 0.4; /* Sutil, mas visível */
+}
+
+.expense-input {
+    border: none;
+    background: transparent;
+    font-size: 16px; 
+    font-weight: 800; /* Mais negrito */
+    color: #000000; /* Mudado para preto conforme solicitado */
+    width: 80px; /* Aumentado para suportar R$ 1000,00+ */
+    text-align: right;
+    padding: 0;
+}
+
+.add-expense-dashed {
+    margin: 5px 15px 5px; /* Reduzido de 65px */
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+}
+
+.btn-add-circle {
+    width: 32px; /* Reduzido de 40px */
+    height: 32px; /* Reduzido de 40px */
+    background: #f0f4f0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    color: #888;
+}
+
+.add-expense-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #888;
+}
+
+.total-row-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    margin: 4px 0;
+}
+
+.total-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.total-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000;
+}
+
+
+.action-buttons-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-confirm-square {
+    width: 32px;
+    height: 32px;
+    background: var(--brand-green);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border: none;
+}
+
+.btn-remove-square {
+    width: 32px;
+    height: 32px;
+    background: #ff5252;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border: none;
+}
+
+
+.config-individual-header {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #a8cba8;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.individual-buttons-row {
+    display: flex;
+    gap: 15px;
+    padding: 0 15px 20px;
+}
+
+.btn-individual {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.btn-individual img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+.btn-individual .btn-text {
+    flex: 1;
+}
+
+/* Botão Voltar Customizado */
+.btn-back-custom {
+    background: var(--brand-green); /* Fundo verde conforme solicitado */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    margin-left: 5px; 
+}
+
+.btn-back-custom:active {
+    transform: scale(0.95);
+    background: #0d3b14; /* Efeito active mais escuro */
+}
+
+/* Single Profile View (Papai.html) */
+.single-profile-view .setup-avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-width: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.single-profile-view .setup-name {
+    font-size: 18px;
+    color: #333;
+    font-weight: 800;
+}
+
+.single-profile-view {
+    padding-top: 20px;
+    padding-bottom: 10px; /* Reduced bottom padding */
+}
+
+/* Dashboard Text Styles */
+.dashboard-month {
+    font-size: 28px;
+    font-weight: 800;
+    color: #333; /* Dark text */
+    margin: 5px 0 0 0;
+    line-height: 1.2;
+}
+
+/* Single Profile View Layout Fixes */
+.page[data-name="papai"] .page-content,
+.page[data-name="mamae"] .page-content,
+.page[data-name="filho"] .page-content,
+.page[data-name="menino"] .page-content,
+.page[data-name="menina"] .page-content,
+.page[data-name="membro-perfil"] .page-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    padding-top: var(--f7-navbar-height) !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Hide stray text nodes */
+.page[data-name="membro-perfil"] .page-content::before {
+    content: none !important;
+}
+
+.page[data-name="papai"] .profiles-setup.single-profile-view,
+.page[data-name="mamae"] .profiles-setup.single-profile-view,
+.page[data-name="filho"] .profiles-setup.single-profile-view,
+.page[data-name="menino"] .profiles-setup.single-profile-view,
+.page[data-name="menina"] .profiles-setup.single-profile-view,
+.page[data-name="membro-perfil"] .profiles-setup.single-profile-view {
+    padding-top: 2px;
+    padding-bottom: 0px;
+    margin-bottom: 2px;
+}
+
+.page[data-name="papai"] .setup-avatar-circle,
+.page[data-name="mamae"] .setup-avatar-circle,
+.page[data-name="filho"] .setup-avatar-circle,
+.page[data-name="menino"] .setup-avatar-circle,
+.page[data-name="menina"] .setup-avatar-circle,
+.page[data-name="membro-perfil"] .setup-avatar-circle {
+    margin-bottom: 5px; /* Closer name to avatar */
+}
+
+.page[data-name="papai"] .setup-name,
+.page[data-name="mamae"] .setup-name,
+.page[data-name="filho"] .setup-name,
+.page[data-name="menino"] .setup-name,
+.page[data-name="menina"] .setup-name,
+.page[data-name="membro-perfil"] .setup-name {
+    margin-top: 0 !important;
+    display: block;
+}
+
+/* Make this block consume all available space */
+.page[data-name="papai"] .expenses-title-block,
+.page[data-name="mamae"] .expenses-title-block,
+.page[data-name="filho"] .expenses-title-block,
+.page[data-name="menino"] .expenses-title-block,
+.page[data-name="menina"] .expenses-title-block,
+.page[data-name="membro-perfil"] .expenses-title-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+    margin-bottom: 0;
+    margin-top: 5px; /* Reduce gap between profile and list */
+}
+
+/* Align Title with List Items */
+.page[data-name="papai"] .expenses-title-block h3,
+.page[data-name="mamae"] .expenses-title-block h3,
+.page[data-name="filho"] .expenses-title-block h3,
+.page[data-name="menino"] .expenses-title-block h3,
+.page[data-name="menina"] .expenses-title-block h3,
+.page[data-name="membro-perfil"] .expenses-title-block h3 {
+    padding-left: 15px; /* Match list item padding/margin */
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+/* The actual scrollable area inside the block */
+.page[data-name="papai"] .scrollable-expenses-area,
+.page[data-name="mamae"] .scrollable-expenses-area,
+.page[data-name="filho"] .scrollable-expenses-area,
+.page[data-name="menino"] .scrollable-expenses-area,
+.page[data-name="menina"] .scrollable-expenses-area,
+.page[data-name="membro-perfil"] .scrollable-expenses-area {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+    min-height: 0;
+    padding-bottom: 10px;
+}
+
+.page[data-name="papai"] .fixed-actions-area,
+.page[data-name="mamae"] .fixed-actions-area,
+.page[data-name="filho"] .fixed-actions-area,
+.page[data-name="menino"] .fixed-actions-area,
+.page[data-name="menina"] .fixed-actions-area,
+.page[data-name="membro-perfil"] .fixed-actions-area {
+    flex-shrink: 0;
+    background: transparent;
+    padding-bottom: 2px;
+    z-index: 100;
+}
+
+/* Ensure navbar doesnt get covered if it is absolute */
+.page[data-name="papai"] .navbar,
+.page[data-name="mamae"] .navbar,
+.page[data-name="filho"] .navbar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* DIALOGO DE SELEÇÃO CUSTOMIZADO */
+.dialog-selection-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.btn-selection-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f7fcf7;
+    border: 1px solid #e0eee0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+}
+
+.btn-selection-item:active {
+    background: #eaffee;
+    transform: scale(0.98);
+}
+
+.btn-selection-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid var(--brand-green);
+    object-fit: cover;
+}
+
+.btn-selection-text {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.dialog-selection-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #a8cba8;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+    display: block;
+}
+/* Botão de Remover Membro (Dinâmico) */
+.btn-remove-member {
+    margin: 0 15px 10px !important;
+    width: calc(100% - 30px) !important;
+    background: #ff5252 !important;
+    color: #fff !important;
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: none;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(255, 82, 82, 0.2);
+    box-sizing: border-box;
+}
+
+.btn-remove-member i {
+    margin-right: 8px;
+    font-size: 18px;
+}

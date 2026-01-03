@@ -1,0 +1,225 @@
+<div class="page" data-name="resumo">
+    <!-- NAVBAR -->
+    <div class="navbar no-shadow no-border transparent">
+        <div class="navbar-inner">
+            <div class="left">
+                <a href="#" class="link back btn-back-custom">
+                    <i class="mdi mdi-arrow-left"></i>
+                </a>
+            </div>
+            <div class="title title-center">
+                Resumo, Planejamento
+            </div>
+            <div class="right">
+                <a href="#" class="link">
+                    <div class="nav-logo-container">
+                        <img src="img/logo_financas_familia_1.png" class="nav-logo" alt="Logo">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-content" style="background: #cee8ce;">
+        <!-- BALANCE CARD -->
+        <div class="block margin-top" style="margin-bottom: 40px;">
+            <div class="card no-margin-horizontal"
+                style="background: var(--brand-green); border-radius: 20px; color: #0d3b14; box-shadow: 0 4px 12px rgba(76, 217, 100, 0.2);">
+                <div class="card-content card-content-padding">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div style="flex: 1; min-width: 0;">
+                            <div
+                                style="font-weight: 600; opacity: 0.8; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                Total das despesas fixas.</div>
+                            <h1 class="no-margin" id="resumo-valor-total"
+                                style="font-size: 32px; font-weight: 800; letter-spacing: -1px; white-space: nowrap;">R$
+                                0,00</h1>
+                        </div>
+                        <div
+                            style="height: 110px; width: 160px; margin-right: 0px; display: flex; align-items: center; justify-content: flex-end;">
+                            <img src="img/grafico.png" alt="Gráfico"
+                                style="height: 100%; width: 100%; object-fit: fill; border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUMMARY LIST -->
+        <div class="block" style="margin-top: 40px; margin-bottom: 30px;">
+            <!-- COLABORADOR -->
+            <div class="card no-margin-horizontal"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #e3f2fd; color: #d37528; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                C</div>
+                            <span style="font-size: 14px; color: #666; font-weight: 600;">Total do Colaborador</span>
+                        </div>
+                        <div id="resumo-valor-colaborador" style="font-size: 18px; font-weight: 800; color: #333;">R$
+                            0,00</div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-colaborador"
+                                style="height: 100%; width: 0%; background: #08b442; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-colaborador"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOÃO -->
+            <div class="card no-margin-horizontal"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div id="resumo-letra-joao"
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #e3f2fd; color: #2196f3; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                J</div>
+                            <span id="resumo-nome-joao" style="font-size: 14px; color: #666; font-weight: 600;">Total do
+                                João</span>
+                        </div>
+                        <div id="resumo-valor-joao" style="font-size: 18px; font-weight: 800; color: #333;">R$ 0,00
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-joao"
+                                style="height: 100%; width: 0%; background: #f3e305; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-joao"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARIA -->
+            <div class="card no-margin-horizontal"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div id="resumo-letra-maria"
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #fce4ec; color: #e91e63; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                M</div>
+                            <span id="resumo-nome-maria" style="font-size: 14px; color: #666; font-weight: 600;">Total
+                                de Maria</span>
+                        </div>
+                        <div id="resumo-valor-maria" style="font-size: 18px; font-weight: 800; color: #333;">R$ 0,00
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-maria"
+                                style="height: 100%; width: 0%; background: #e91e63; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-maria"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUSTAVO -->
+            <div class="card no-margin-horizontal" id="card-resumo-gustavo"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div id="resumo-letra-gustavo"
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #f3e5f5; color: #9c27b0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                G</div>
+                            <span id="resumo-nome-gustavo" style="font-size: 14px; color: #666; font-weight: 600;">Total
+                                do Gustavo</span>
+                        </div>
+                        <div id="resumo-valor-gustavo" style="font-size: 18px; font-weight: 800; color: #333;">R$ 0,00
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-gustavo"
+                                style="height: 100%; width: 0%; background: #9c27b0; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-gustavo"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENINO -->
+            <div class="card no-margin-horizontal" id="card-resumo-menino"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div id="resumo-letra-menino"
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #e3f2fd; color: #2196f3; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                M</div>
+                            <span id="resumo-nome-menino" style="font-size: 14px; color: #666; font-weight: 600;">Total
+                                do Menino</span>
+                        </div>
+                        <div id="resumo-valor-menino" style="font-size: 18px; font-weight: 800; color: #333;">R$ 0,00
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-menino"
+                                style="height: 100%; width: 0%; background: #2196f3; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-menino"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENINA -->
+            <div class="card no-margin-horizontal" id="card-resumo-menina"
+                style="border-radius: 20px; overflow: hidden; background: white; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px !important;">
+                <div class="card-content card-content-padding" style="padding: 12px 16px;">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center">
+                            <div id="resumo-letra-menina"
+                                style="width: 32px; height: 32px; border-radius: 50%; background: #fce4ec; color: #e91e63; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 12px;">
+                                M</div>
+                            <span id="resumo-nome-menina" style="font-size: 14px; color: #666; font-weight: 600;">Total
+                                da Menina</span>
+                        </div>
+                        <div id="resumo-valor-menina" style="font-size: 18px; font-weight: 800; color: #333;">R$ 0,00
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="height: 4px; background: #f0f0f0; border-radius: 2px;">
+                            <div id="resumo-barra-menina"
+                                style="height: 100%; width: 0%; background: #e91e63; border-radius: 2px;">
+                            </div>
+                        </div>
+                        <div class="text-align-right" id="resumo-perc-menina"
+                            style="font-size: 10px; color: #999; margin-top: 4px;">0%
+                            do total</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEMBROS DINÂMICOS -->
+            <div id="dynamic-members-container"></div>
+        </div>
+        <!-- FOOTER -->
+        <div class="footer-credits">
+            App Criado por Nei o Bom em 28/12/2025.
+        </div>
+    </div>
+</div>

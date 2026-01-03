@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <!-- Your app title -->
+    <title>Template Tab</title>
+    <!-- Path to Framework7 Library Bundle CSS -->
+    <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+    <!-- CSS PERSONALIZADO PARA MENU-->
+    <link rel="stylesheet" href="css/personalizado.css">
+    <!--Ícones Material Design-->
+    <link rel="stylesheet" href="css/materialdesignicons.min.css">
+
+
+</head>
+
+<body>
+    <!-- App root element -->
+    <div id="app">
+
+        <!-- Your main view, should have "view-main" class -->
+        <div class="view view-main">
+
+            <!-- Initial Page, "data-name" contains page name -->
+            <div data-name="index" class="page no-navbar no-toolbar">
+
+                <!-- Scrollable page content -->
+                <div class="page-content">
+
+                    <!-- HERO IMAGE -->
+                    <div class="hero-container">
+                        <img src="img/casal_financas.png" class="hero-image" alt="Casal Planejando Finanças">
+                    </div>
+
+                    <!-- HEADER -->
+                    <div class="home-header">
+                        <img src="img/logo_financas_familia_1.png" class="home-logo" alt="Logo">
+                        <h1 class="home-title">Planejamento Familiar.</h1>
+                    </div>
+
+                    <!-- SELECTION SECTION -->
+                    <div class="profile-grid">
+                        <a href="/papai/" class="link setup-avatar-wrapper"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/avatar_man.png" alt="João">
+                            </div>
+                            <span class="setup-name">João</span>
+                        </a>
+
+                        <a href="/mamae/" class="link setup-avatar-wrapper"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/avatar_woman.png" alt="maria">
+                            </div>
+                            <span class="setup-name">Maria</span>
+                        </a>
+
+                        <a href="/filho/" class="link setup-avatar-wrapper"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/avatar_boy.png" alt="gustavo">
+                            </div>
+                            <span class="setup-name">Gustavo</span>
+                        </a>
+
+                        <a href="/colaborador/" class="link setup-avatar-wrapper"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/colaborador_vovo.png" alt="colaborador">
+                            </div>
+                            <span class="setup-name">Colaborador</span>
+                        </a>
+
+                        <a href="/resumo/" class="link setup-avatar-wrapper"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/grafico.png" alt="resumo" class="img-graph">
+                            </div>
+                            <span class="setup-name">Resumo</span>
+                        </a>
+
+                        <a href="#" class="link setup-avatar-wrapper open-member-selection"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <div class="setup-avatar-circle">
+                                <img src="img/novo_membro.png" alt="novo membro">
+                            </div>
+                            <span class="setup-name">N. Membro</span>
+                        </a>
+                    </div>
+
+                    <!-- CREATE ACCOUNT SECTION -->
+                    <div class="section-title create-account-title">Criar cadastro</div>
+
+                    <div class="actions-container">
+                        <a href="/cadastro-casal/" class="btn-green">
+                            Cad de despesas <i class="mdi mdi-arrow-right"></i>
+                        </a>
+                        <a href="/cadastro-membro/" class="btn-green">
+                            Cadastrar membro <i class="mdi mdi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- CRÉDITOS -->
+                    <div class="footer-credits">
+                        App Criado por Nei o Bom em 28/12/2025.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Path to Framework7 Library Bundle JS-->
+    <script type="text/javascript" src="lib/framework7-bundle.min.js"></script>
+    <!-- jQuery -->
+    <script type="text/javascript" src="lib/jquery-3.7.0.min.js"></script>
+    <!-- Roteamento do app-->
+    <script type="text/javascript" src="js/routes.js"></script>
+    <script src="cordova.js"></script>
+</body>
+
+</html>

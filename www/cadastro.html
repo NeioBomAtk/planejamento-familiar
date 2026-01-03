@@ -1,0 +1,200 @@
+<div class="page" data-name="cadastro">
+    <!-- NAVBAR -->
+    <div class="navbar no-shadow no-border transparent">
+        <div class="navbar-inner">
+            <div class="left">
+                <a href="#" class="link back btn-back-custom">
+                    <i class="mdi mdi-arrow-left"></i>
+                </a>
+            </div>
+            <div class="title title-center">
+                Cadastro de despesas.
+            </div>
+            <div class="right">
+                <a href="#" class="link">
+                    <div class="nav-logo-container">
+                        <img src="img/logo_financas_familia_1.png" class="nav-logo" alt="Logo">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- PROFILE SETUP SECTION -->
+        <div class="profiles-setup">
+            <div class="setup-avatar-wrapper">
+                <div class="setup-avatar-circle">
+                    <img src="img/avatar_man.png" alt="João">
+                </div>
+                <span class="setup-name">João</span>
+            </div>
+
+            <div class="setup-center-icon">
+                <i class="mdi mdi-heart"></i>
+            </div>
+
+            <div class="setup-avatar-wrapper">
+                <div class="setup-avatar-circle">
+                    <img src="img/avatar_woman.png" alt="Maria">
+                </div>
+                <span class="setup-name">Maria</span>
+            </div>
+        </div>
+
+
+        <!-- EXPENSES SECTION -->
+        <div class="expenses-title-block">
+            <h3>Despesas da Casa</h3>
+            <p>Defina os valores mensais fixos.</p>
+        </div>
+
+        <div class="scrollable-expenses-area">
+            <div class="expenses-list">
+                <!-- APTO / ALUGUEL -->
+                <div class="expense-card">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-home-city"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">APTO / ALUGUEL</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input" placeholder="0,00" value="0,00" inputmode="numeric"
+                            pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+
+                <!-- CONDOMÍNIO -->
+                <div class="expense-card">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-office-building"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">CONDOMÍNIO</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input" placeholder="0,00" value="0,00" inputmode="numeric"
+                            pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+
+                <!-- LUZ -->
+                <div class="expense-card">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-lightbulb-outline"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">LUZ</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input" placeholder="0,00" value="0,00" inputmode="numeric"
+                            pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+
+                <!-- INTERNET -->
+                <div class="expense-card">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-wifi"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">INTERNET</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input" placeholder="0,00" value="0,00" inputmode="numeric"
+                            pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+
+                <!-- NETFLIX -->
+                <div class="expense-card">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-netflix"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">NETFLIX</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input" placeholder="0,00" value="0,00" inputmode="numeric"
+                            pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+
+                <!-- COLABORADOR -->
+                <div class="expense-card" id="card-colaborador">
+                    <div class="expense-icon">
+                        <i class="mdi mdi-account-group"></i>
+                    </div>
+                    <div class="expense-info">
+                        <span class="expense-label">COLABORADOR</span>
+                    </div>
+                    <div class="expense-value-row">
+                        <span class="currency-symbol">R$</span>
+                        <input type="text" class="expense-input colaborador-input" placeholder="0,00" value="0,00"
+                            readonly inputmode="numeric" pattern="[0-9]*">
+                    </div>
+                    <button class="btn-remove-square" title="Remover">
+                        <i class="mdi mdi-trash-can-outline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIONS SECTION -->
+        <div class="fixed-actions-area">
+            <!-- ADD ITEM SECTION -->
+            <div class="add-expense-dashed" id="add-item-box">
+                <div class="btn-add-circle">
+                    <i class="mdi mdi-plus"></i>
+                </div>
+                <input type="text" class="add-expense-input" id="new-item-name" placeholder="Adicionar Item">
+
+                <div class="action-buttons-group">
+                    <button class="btn-confirm-square" id="btn-confirmar-novo" title="Confirmar">
+                        <i class="mdi mdi-check"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TOTAL SECTION -->
+            <div class="total-row-container">
+                <span class="total-label">V.Total:</span>
+                <span class="total-value" id="total-geral">R$ 0,00</span>
+            </div>
+
+            <!-- SALVAR BUTTON -->
+            <a href="#" class="btn-green btn-save-main">
+                Salvar <i class="mdi mdi-content-save"></i>
+            </a>
+        </div>
+
+        <!-- FOOTER CREDITS (Standardized with attribution-text and footer-style) -->
+        <div class="attribution-text footer-style" style="margin-top: 5px !important; margin-bottom: 10px !important;">
+            App criado por Nei o Bom em 28/12/2025.
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,117 @@
+<div class="page" data-name="membro-perfil">
+    <!-- NAVBAR -->
+    <div class="navbar no-shadow no-border transparent">
+        <div class="navbar-inner">
+            <div class="left">
+                <a href="#" class="link back btn-back-custom">
+                    <i class="mdi mdi-arrow-left"></i>
+                </a>
+            </div>
+            <div class="title title-center">
+                Minhas Despesas
+            </div>
+            <div class="right">
+                <a href="#" class="link">
+                    <div class="nav-logo-container">
+                        <img src="img/logo_financas_familia_1.png" class="nav-logo" alt="Logo">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- PROFILE SETUP SECTION -->
+        <div class="profiles-setup single-profile-view">
+            <div class="setup-avatar-wrapper">
+                <div class="setup-avatar-circle">
+                    <img id="membro-perfil-avatar" src="img/avatar_boy.png" alt="Membro">
+                </div>
+                <span class="setup-name" id="membro-perfil-nome">Carregando...</span>
+            </div>
+
+            <!-- TOGGLE ATIVAÇÃO -->
+            <div class="activation-toggle-wrapper"
+                style="margin-top: 15px; display: flex; align-items: center; justify-content: center; background: #f0f9f0; padding: 10px 15px; border-radius: 20px; border: 1px solid #e0eee0;">
+                <span style="font-size: 13px; font-weight: 700; color: #666; margin-right: 15px;">Participar da
+                    Divisão</span>
+                <label class="toggle toggle-init color-green">
+                    <input type="checkbox" id="toggle-membro-ativo">
+                    <span class="toggle-icon"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- EXPENSES SECTION -->
+        <div class="expenses-title-block">
+            <h3>Minhas Despesas</h3>
+
+            <div class="scrollable-expenses-area">
+                <div class="expenses-list">
+                    <!-- FIXED ITEMS FROM CADASTRO (LOADED VIA JS) -->
+
+                    <!-- PERMANENT COLABORADOR STRIP (LOADED VIA JS) -->
+                    <div class="expense-card" id="card-colaborador-share"
+                        style="border-style: dashed; border-color: #a8cba8; background: #f7fcf7;">
+                        <div class="expense-icon" style="background: #e3f2fd;">
+                            <i class="mdi mdi-hand-heart-outline" style="color: #2196f3;"></i>
+                        </div>
+                        <div class="expense-info">
+                            <span class="expense-label" style="color: #666; font-weight: 700;">COLABORADOR</span>
+                        </div>
+                        <div class="expense-value-row">
+                            <span class="currency-symbol" style="color: #2196f3;">R$</span>
+                            <input type="text" class="expense-input colaborador-share-valor" value="0,00" readonly
+                                style="color: #2196f3; font-weight: 800;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIXED ACTIONS AREA -->
+        <div class="fixed-actions-area">
+            <div class="card no-margin-horizontal"
+                style="background: var(--brand-green); border-radius: 15px; margin: 0 15px 8px;">
+                <div class="card-content card-content-padding">
+                    <div class="display-flex justify-content-space-between align-items-center">
+                        <div class="display-flex align-items-center" style="gap: 10px;">
+                            <i class="mdi mdi-cash-multiple" style="font-size: 24px; color: #0d3b14;"></i>
+                            <div style="font-size: 11px; font-weight: 700; opacity: 0.8; text-transform: uppercase;">
+                                TOTAL DAS DESPESAS</div>
+                        </div>
+                        <div id="total-valor" style="font-size: 24px; font-weight: 800; color: #0d3b14;">R$ 0,00</div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-salvar" class="button button-fill round btn-green btn-save-main">
+                Salvar <i class="mdi mdi-content-save" style="margin-left: 8px;"></i>
+            </button>
+
+            <!-- ADD NEW ITEM -->
+            <div class="add-item-container" style="margin: 0 15px 8px;">
+                <div class="item-input-wrap" style="position: relative;">
+                    <input type="text" id="new-item-name" placeholder="ADICIONAR ITEM"
+                        style="height: 44px; border-radius: 22px; border: 1px solid #ddd; padding: 0 15px; width: 100%; box-sizing: border-box;">
+                    <button id="btn-confirmar-novo" class="button button-fill color-green"
+                        style="position: absolute; right: 4px; top: 4px; height: 36px; border-radius: 18px; text-transform: none; font-weight: 700;">
+                        Adicionar Item
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTÃO REMOVER MEMBRO -->
+            <a href="#" id="btn-remover-membro" class="button button-fill btn-remove-member">
+                <i class="mdi mdi-account-remove"></i> Remover Membro
+            </a>
+
+            <!-- FOOTER -->
+            <div class="footer-credits">
+                App Criado por Nei o Bom em 28/12/2025.
+            </div>
+        </div>
+    </div>
+</div>
