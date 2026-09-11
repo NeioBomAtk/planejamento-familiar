@@ -503,6 +503,25 @@ $$(document).on('click', '.open-member-selection', function(e) {
         `;
     });
 
+    // 1. Obter nomes personalizados
+    var storedNomes = localStorage.getItem('financas_perfil_nomes');
+    var labelMenino = 'Perfil Menino';
+    var labelMenina = 'Perfil Menina';
+    
+    if (storedNomes) {
+        try {
+            var parsed = JSON.parse(storedNomes);
+            // Index 3 = Menino, Index 4 = Menina
+            // Só substitui se for diferente do default "Menino"/"Menina" ou se quisermos mostrar sempre o nome salvo
+            // O usuario pediu: "exeto quando o avatas ainda nao forem modificados (permanece Perfil Menino), 
+            // no entanto ao entra no perfil... agora chamase pedro... entao... avatas de apresentaçao tambem tenham os nomes"
+            
+            // Lógica: Se o nome salvo for diferente de "Menino", usa o nome salvo. Caso contrário "Perfil Menino".
+            if (parsed[3] && parsed[3] !== 'Menino') labelMenino = parsed[3];
+            if (parsed[4] && parsed[4] !== 'Menina') labelMenina = parsed[4];
+        } catch(e) {}
+    }
+
     var selectionHtml = `
       <div class="dialog-selection-container" style="max-height: 400px; overflow-y: auto;">
           <span class="dialog-selection-title" style="color: #000000;">Selecione o Perfil</span>
@@ -510,11 +529,11 @@ $$(document).on('click', '.open-member-selection', function(e) {
           <!-- Membros Fixos -->
           <a href="#" class="btn-selection-item" id="btn-select-menino">
               <img src="img/avatar_menino.png" alt="Menino">
-              <span class="btn-selection-text">Perfil Menino</span>
+              <span class="btn-selection-text">${labelMenino}</span>
           </a>
           <a href="#" class="btn-selection-item" id="btn-select-menina">
               <img src="img/avatar_menina.png" alt="Menina">
-              <span class="btn-selection-text">Perfil Menina</span>
+              <span class="btn-selection-text">${labelMenina}</span>
           </a>
 
           <!-- Membros Dinâmicos -->
@@ -640,21 +659,20 @@ function initCadastro(page) {
         // Robust check: check attribute or prop
         var $input = $$(this).find('.expense-input');
         var isFixed = $input.attr('readonly') === 'readonly' || $input.prop('readOnly');
+        var isPaid = $$(this).hasClass('paid');
 
-        // If we are on a Profile Page, we DO NOT save fixed items to our personal storage.
-        if (isProfilePage && isFixed) {
-            return; 
-        }
-
-        // For main cadastro page, we save everything.
-        // For profile pages, we save only dynamic items.
+        // Modificação: Agora salvamos TUDO (incluindo fixos) mesmo na Profile Page, 
+        // APENAS para preservar o estado de isPaid (checagem de pagamento).
+        // A lógica de carregarDados garante que os valores monetários destes 
+        // itens fixos nunca sejam sobrepostos por esta gravação.
         
         dados.push({
             label: label,
             valor: valor,
             icone: icone,
             isColab: isColab,
-            isStatic: !isColab && !isFixed 
+            isStatic: !isColab && !isFixed,
+            isPaid: isPaid
         });
     });
 
@@ -825,11 +843,17 @@ function initCadastro(page) {
                     var $input = $$(this).find('.expense-input');
                     var isFixed = $input.attr('readonly') === 'readonly' || $input.prop('readOnly');
                     
-                    // Only update if it is NOT a fixed item OR we are on the main page
-                    if (!isFixed || !isProfilePage) { 
-                         $input.val(item.valor);
-                    }
-                    found = true;
+                    
+                     // Only update if it is NOT a fixed item OR we are on the main page
+                     if (!isFixed || !isProfilePage) { 
+                          $input.val(item.valor);
+                     }
+                     if (item.isPaid) {
+                         $$(this).addClass('paid');
+                     } else {
+                         $$(this).removeClass('paid');
+                     }
+                     found = true;
                 }
             });
 
@@ -837,6 +861,10 @@ function initCadastro(page) {
             if (!found) {
                  var valorExibicao = item.valor;
                  // Se for página de perfil e item vindo do cadastro principal (estático no perfil)
+                 // FIX: Removed incorrect division of individual items.
+                 // Custom items on profile pages (stored in financas_dados_papai, etc) are INDIVIDUAL expenses.
+                 // They should NOT be divided like the shared fixed expenses.
+                 /*
                  if (isProfilePage && item.isStatic) {
                      if (pageName === 'papai' || pageName === 'mamae' || pageName === 'membro-perfil') {
                          valorExibicao = isUserActive ? dividirValor(item.valor) : '0,00';
@@ -844,6 +872,7 @@ function initCadastro(page) {
                          valorExibicao = '0,00';
                      }
                  }
+                 */
 
                  var novoHtml = `
                     <div class="expense-card">
@@ -867,16 +896,28 @@ function initCadastro(page) {
                 var $colabMain = page.$el.find('#card-colaborador'); // Para cadastro principal
                 var $colabShare = page.$el.find('#card-colaborador-share'); // Para perfis
                 
+                var $novoHtml = $$(novoHtml);
+                if (item.isPaid) {
+                    $novoHtml.addClass('paid');
+                }
+
                 if ($colabMain.length && !item.isColab) { 
-                    $$(novoHtml).insertBefore($colabMain);
+                    $novoHtml.insertBefore($colabMain);
                 } else if ($colabShare.length) {
-                    $$(novoHtml).insertBefore($colabShare);
+                    $novoHtml.insertBefore($colabShare);
                 } else {
-                    page.$el.find('.expenses-list').append(novoHtml);
+                    page.$el.find('.expenses-list').append($novoHtml);
                 }
             }
         });
         
+        // ADD TICK BUTTONS Se não existirem
+        page.$el.find('.expense-card').each(function() {
+             if ($$(this).find('.btn-tick').length === 0) {
+                  $$(this).prepend('<button class="btn-tick"><i class="mdi"></i></button>');
+             }
+        });
+
         atualizarTotal();
     } catch(e) {
         console.error("Erro ao carregar dados", e);
@@ -906,6 +947,17 @@ function initCadastro(page) {
         salvarDados();
         app.dialog.alert('Item excluído com sucesso!', 'Sucesso');
     });
+  });
+
+  // Toggle tick (marcar/desmarcar como pago)
+  page.$el.on('click', '.btn-tick', function() {
+      var $card = $$(this).closest('.expense-card');
+      if ($card.hasClass('paid')) {
+          $card.removeClass('paid');
+      } else {
+          $card.addClass('paid');
+      }
+      salvarDados();
   });
 
   // Seleção robusta ao focar/clicar
@@ -1000,6 +1052,7 @@ function initCadastro(page) {
                     // CÓDIGO DE ADIÇÃO
                     var novoHtml = `
                         <div class="expense-card">
+                            <button class="btn-tick"><i class="mdi"></i></button>
                             <div class="expense-icon">
                                 <i class="mdi mdi-tag-outline"></i>
                             </div>

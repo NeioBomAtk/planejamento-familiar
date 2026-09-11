@@ -205,6 +205,9 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 10px;
     font-weight: 700;
     font-size: 16px; 
     text-decoration: none;
@@ -661,6 +664,7 @@ body {
 
 .add-expense-input {
     flex: 1;
+    min-width: 0;
     border: none;
     background: transparent;
     font-size: 14px;
@@ -691,6 +695,41 @@ body {
 .action-buttons-group {
     display: flex;
     gap: 8px;
+    flex-shrink: 0;
+}
+
+#btn-confirmar-novo {
+    white-space: nowrap;
+}
+
+.btn-tick {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-right: 8px;
+    color: #ccc;
+    font-size: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.btn-tick i::before {
+    content: "\F0135"; /* mdi-circle-outline */
+}
+.expense-card.paid .btn-tick i::before {
+    content: "\F0134"; /* mdi-check-circle */
+    color: var(--brand-green);
+}
+.expense-card.paid {
+    opacity: 0.6;
+}
+.expense-card.paid .expense-label,
+.expense-card.paid .expense-input {
+    text-decoration: line-through;
 }
 
 .btn-confirm-square {
