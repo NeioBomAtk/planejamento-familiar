@@ -592,6 +592,8 @@ function initCadastro(page) {
   function atualizarTotal() {
     var total = 0;
     var colaborador = 0;
+    var totalPago = 0;
+    var colaboradorGasto = 0;
 
     // Usar page.$el para garantir que pegamos os elementos da página atual
     page.$el.find('.expense-input').each(function () {
@@ -602,8 +604,15 @@ function initCadastro(page) {
       // Colaborador (Cadastro principal) ou Colaborador Share (Perfis)
       if ($$(this).hasClass('colaborador-input') || $$(this).hasClass('colaborador-share-valor')) {
         colaborador += val;
+        // Check if Colaborador is marked as paid (spent)
+        if ($$(this).closest('.expense-card').hasClass('paid')) {
+            colaboradorGasto += val;
+        }
       } else {
         total += val;
+        if ($$(this).closest('.expense-card').hasClass('paid')) {
+            totalPago += val;
+        }
       }
     });
 
@@ -617,6 +626,33 @@ function initCadastro(page) {
     var $totalDisplay = page.$el.find('#total-geral');
     if ($totalDisplay.length) {
         $totalDisplay.text(sinal + 'R$ ' + totalFormatado);
+    } else {
+        var $totalValor = page.$el.find('#total-valor');
+        if ($totalValor.length) {
+            $totalValor.text(sinal + 'R$ ' + totalFormatado);
+        }
+    }
+
+    var totalPendente = (totalGeral - totalPago) + colaboradorGasto;
+    var centavosAbsPendente = Math.round(Math.abs(totalPendente) * 100);
+    var pendenteFormatado = formatarMoeda(centavosAbsPendente.toString());
+    
+    var $pendenteDisplay = page.$el.find('#total-pendente');
+    if ($pendenteDisplay.length) {
+        var $pendenteLabel = page.$el.find('#total-pendente-label');
+        if (totalPendente < 0) {
+            if ($pendenteLabel.length) $pendenteLabel.text('SOBROU:');
+            $pendenteDisplay.text('+ R$ ' + pendenteFormatado);
+        } else if (totalPendente === 0) {
+            if ($pendenteLabel.length) $pendenteLabel.text('TUDO OK:');
+            $pendenteDisplay.text('R$ 0,00');
+        } else {
+            if ($pendenteLabel.length) {
+                var pageName = page.$el.data('name');
+                $pendenteLabel.text(pageName === 'cadastro' ? 'Falta Pagar:' : 'FALTA PAGAR:');
+            }
+            $pendenteDisplay.text('R$ ' + pendenteFormatado);
+        }
     }
   }
 
@@ -957,6 +993,7 @@ function initCadastro(page) {
       } else {
           $card.addClass('paid');
       }
+      atualizarTotal();
       salvarDados();
   });
 
